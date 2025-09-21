@@ -1,0 +1,105 @@
+_format_version: "3.0"
+_transform: true
+
+services:
+  - name: springboot-service
+    url: http://springboot-app:8080
+    protocol: http
+    host: springboot-app
+    port: 8080
+    path: /
+    connect_timeout: 60000
+    write_timeout: 60000
+    read_timeout: 60000
+    retries: 5
+    tags:
+      - springboot
+      - demo
+
+routes:
+  - name: springboot-route
+    service: springboot-service
+    protocols:
+      - http
+      - https
+    methods:
+      - GET
+      - POST
+      - PUT
+      - DELETE
+      - PATCH
+      - OPTIONS
+    paths:
+      - /api
+    strip_path: false
+    preserve_host: false
+    tags:
+      - api
+      - springboot
+
+  - name: springboot-docs-route
+    service: springboot-service
+    protocols:
+      - http
+      - https
+    methods:
+      - GET
+    paths:
+      - /swagger-ui
+      - /v3/api-docs
+    strip_path: false
+    preserve_host: false
+    tags:
+      - docs
+      - swagger
+
+  - name: springboot-actuator-route
+    service: springboot-service
+    protocols:
+      - http
+      - https
+    methods:
+      - GET
+    paths:
+      - /actuator
+    strip_path: false
+    preserve_host: false
+    tags:
+      - actuator
+      - health
+
+plugins:
+  - name: cors
+    config:
+      origins:
+        - "*"
+      methods:
+        - GET
+        - POST
+        - PUT
+        - DELETE
+        - PATCH
+        - OPTIONS
+      headers:
+        - Accept
+        - Accept-Version
+        - Content-Length
+        - Content-MD5
+        - Content-Type
+        - Date
+        - X-Auth-Token
+        - Authorization
+      exposed_headers:
+        - X-Auth-Token
+      credentials: true
+      max_age: 3600
+
+  - name: rate-limiting
+    config:
+      minute: 100
+      hour: 1000
+      policy: local
+
+
+
+consumers: []

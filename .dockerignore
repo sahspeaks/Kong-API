@@ -1,0 +1,10 @@
+target/
+!target/*.jar
+*.md
+.git
+.gitignore
+README.md
+Dockerfile
+.dockerignore
+docker-compose.yml
+kong/
